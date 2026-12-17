@@ -29,7 +29,7 @@ details{border-top:1px solid #37383b;margin-top:16px;padding:12px 0}summary{curs
 </div>
 <small>連線測試只讀取模型清單，音訊能力以實際請求為準。建議先試 Flash。金鑰不寫入專案，重新整理後須再輸入。</small>
 <div class="keys"><button id="pickMusic">＋ 匯入 MP3</button><button class="go" id="listen">分析勾選歌曲</button><button id="compose">依目前設定生成三版 Suno 指令</button><button id="abortG" hidden>停止請求</button></div>
-<div id="tracks"></div>
+<small>選檔視窗顯示所有檔案，請選擇 .mp3 或 .MP3。也可從檔案總管拖到下方「參考音樂」。</small><small id="fileHint" role="status"></small><div id="tracks"></div>
 <small>可勾選 1–4 首，每次合計最多 14 MB。依清單順序以第一首為主曲，其他歌曲供比較。文字生成不傳音檔。</small>
 <label><input id="transcribe" type="checkbox" checked> 轉錄主曲歌詞、校正繁體中文及估算時間軸（取消仍會傳送完整音訊）</label>
 <small id="gStatus" role="status">尚未連線 · 本機功能可直接使用</small>
@@ -61,7 +61,7 @@ details{border-top:1px solid #37383b;margin-top:16px;padding:12px 0}summary{curs
 <div class="wrap"><button data-copy="preview">複製歌詞</button><button id="saveWords">匯出 TXT</button><button id="applyLab" class="mainBtn">套用到主畫面並產生指令 ↓</button></div>
 <small>使用頁首「儲存專案 JSON」保存三版及鎖定狀態。</small></fieldset></details></section>
 <div class="grid"><section><h2><em>01</em>參考音樂</h2>
-<input type="file" accept=".mp3,audio/mpeg" multiple id="file" hidden><button id="drop"><canvas width="900" height="130"></canvas><strong id="name">＋ 選擇或拖入 MP3 · 可多選</strong><small id="info">音訊只在你的裝置上處理</small></button>
+<input type="file" multiple id="file" hidden><button id="drop"><canvas width="900" height="130"></canvas><strong id="name">＋ 選擇或拖入 MP3 · 可多選</strong><small id="info">音訊只在你的裝置上處理</small></button>
 <audio hidden controls></audio><div id="bank"></div><div id="panel" hidden><span class="tag">ENERGY / 分段能量</span><div class="bar" id="bars"></div><small id="stats"></small></div>
 <div class="row"><label>調性推估<input id="key" placeholder="例：A minor"></label><label>拍號（手動）<input id="meter" placeholder="例：4/4"></label></div>
 <div class="row"><label>曲風建議<input id="genre" placeholder="例：Indie pop"></label><label style="flex:.48">速度 BPM<input id="tempo" type="number" min="30" max="300" placeholder="自動"></label></div>
@@ -78,7 +78,7 @@ details{border-top:1px solid #37383b;margin-top:16px;padding:12px 0}summary{curs
 <div id="cue" style="max-height:160px;overflow:auto"></div>
 <button id="adopt">匯入歌詞並套用分析</button> <button id="lrc">匯出 LRC</button></details>
 <details><summary>AI 作詞與改寫</summary><small>依頁首引擎作詞。以下硬體選項適用於本機 Qwen2.5。WebGPU 下載約 1.8 GB，無 GPU 時使用 CPU 小模型（約 790 MB），速度較慢，建議電腦有 12 GB 以上記憶體。只在按下生成時載入。</small><input id="theme" placeholder="主題、語言、韻腳或故事"><select id="task"><option>創作新歌</option><option>保留每行字數改寫</option><option>延續歌詞寫下一段</option><option>編排男女對唱</option></select><select id="engine"><option value="cpu">CPU 相容模式</option><option value="gpu">WebGPU 進階模式</option></select><label>生成長度<select id="length"><option value="48">短句試寫（48 tokens）</option><option value="200">一段歌詞（200 tokens）</option><option value="550">多段歌詞（550 tokens）</option></select></label><button id="write">生成草稿</button><small id="ai"></small><textarea rows="5" id="draft" placeholder="也可以在此手寫草稿"></textarea><button id="use">用草稿替換歌詞</button></details>
-<details open><summary>回匯生成曲 · 與目前設定比較</summary><small>先匯入參考曲或填入 BPM，再選取 Suno 生成的 MP3。以速度、調性與頻段差異提供修正建議。</small><input type="file" accept=".mp3" id="result"><small id="diff"></small><button id="apply" hidden>套用修正並重新生成</button></details>
+<details open><summary>回匯生成曲 · 與目前設定比較</summary><small>先匯入參考曲或填入 BPM，再選取 Suno 生成的 MP3。以速度、調性與頻段差異提供修正建議。</small><input type="file" id="result"><small id="diff"></small><button id="apply" hidden>套用修正並重新生成</button></details>
 </section><section><div class="row"><h2 style="margin:0"><em>03</em>Suno 創作指令</h2><button id="reset">重設</button></div>
 <div class="row"><label>改編方向<select id="mode"><option value="">保留原曲風</option><option value="unplugged acoustic folk, fingerpicked guitar">不插電民謠</option><option value="cinematic orchestral score, soaring strings">電影交響</option><option value="EDM, festival house, synth drops">電子舞曲</option><option value="lo-fi hip hop, dusty samples">Lo-Fi</option><option value="jazz trio, swing, walking bass">爵士三重奏</option><option value="solo piano">鋼琴獨奏</option><option value="live arena rock, electric guitars">現場搖滾</option></select></label><label>Suno 用途<select id="purpose"><option>Custom</option><option>Cover</option><option>Extend</option><option>Replace Section</option><option>Add Vocals</option><option>Add Instrumentals</option></select></label></div>
 <label>補充編曲方向<input id="extra" placeholder="例：木吉他開場，副歌加入弦樂"></label>
@@ -216,9 +216,17 @@ let timed=a.filter(r=>r.b)
 set('genre',[...new Set(a.map(r=>r.g))].join(' blended with '));set('tempo',timed.length?Math.round(timed.reduce((s,r)=>s+r.w*r.b,0)/timed.reduce((s,r)=>s+r.w,0)):'');set('key',a[0].key);tone=a[0].c;set('mode','');make();say('依權重排序曲風、加權速度，採最高權重調性及音色。保留目前歌詞。')};box.append(btn)}}
 async function batch(files){
 if(!files.length)return
+let skipped=[]
+files=files.filter(f=>{
+let issue=!/\.mp3$/i.test(f.name)?'請選擇 MP3':!f.size?'空檔案':f.size>60e6?'超過 60 MB':''
+if(issue)skipped.push(f.name+'（'+issue+'）')
+return !issue})
+$('fileHint').textContent=skipped.join('、')
+if(skipped.length)say(skipped.join('、'))
+if(!files.length)return
 let failed=[]
 for(let f of files){let n=library.length;await read(f);if(library.length===n)failed.push(f.name)}
-if(failed.length){say('無法解析：'+failed.join('、'));if(!samples){current=null;$('panel').hidden=true;render()}}}
+if(failed.length){$('fileHint').textContent+=' 無法解碼或讀取：'+failed.join('、');say('無法解析：'+failed.join('、'));if(!samples){current=null;$('panel').hidden=true;render()}}}
 const capture=keys=>Object.fromEntries(keys.map(k=>[k,val(k)])),restore=(keys,obj)=>keys.forEach(k=>set(k,obj[k]))
 function lint(){
 let s=val('styleOut'),bad=val('exclude').split(',').map(x=>x.trim()).filter(x=>x&&s.toLowerCase().split(',').some(y=>y.trim().toLowerCase()===x.toLowerCase()))
