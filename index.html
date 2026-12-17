@@ -45,7 +45,7 @@ details{border-top:1px solid #37383b;margin-top:16px;padding:12px 0}summary{curs
 
 <small>多選以清單第一首為主曲。可使用本機工具，不需金鑰。Gemini 可能計費，請確認有權上傳。<a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noreferrer">Google 資料使用條款</a></small></details>
 <button id="offline">免金鑰 · 查看本機分析 ↓</button></section>
-<section id="gOutput" hidden><h2>③ 分析結果</h2><div id="quick"></div><details><summary>完整分析報告</summary><div id="gemReport"></div></details><div class="wrap"><button id="useAnalysis">套用曲風與節奏</button><button id="useText">套用歌詞與時間軸</button><button id="useSuno" class="go">編輯三版指令</button><button id="saveG">匯出分析報告 JSON</button></div></section></div>
+<section id="gOutput" hidden><h2 style="margin:0"><button class="row" id="fold" aria-expanded="true" aria-controls="resultBody" style="width:100%;background:transparent;color:inherit;font:inherit;border:0;padding:0">③ 分析結果<span style="font-size:15px">收合 ↑</span></button></h2><div id="resultBody" style="padding-top:14px"><div id="quick"></div><details><summary>完整分析報告</summary><div id="gemReport"></div></details><div class="wrap"><button id="useAnalysis">套用曲風與節奏</button><button id="useText">套用歌詞與時間軸</button><button id="useSuno" class="go">編輯三版指令</button><button id="saveG">匯出分析報告 JSON</button></div><button id="foldBottom" style="width:100%" aria-controls="resultBody">收合分析結果 ↑</button></div></section></div>
 <section id="lab"><details id="editor"><summary>✦　進階歌詞工作室</summary>
 <small>從下方「歌詞」載入原詞，或在這裡貼上。以空行或 [Chorus] 等標記分段。點「韻」查詢句尾候選詞。原詞只在按下「套用」時更新到主畫面。</small>
 <button id="stopJob" hidden>本段後停止</button><fieldset id="controls"><textarea id="source" rows="4" placeholder="貼上參考歌詞，或直接建立空白歌曲架構"></textarea>
@@ -630,7 +630,19 @@ restoreKey()
 addEventListener('pagehide',()=>{set('gSecret','');$('gSecret').type='password';$('reveal').textContent='顯示';box.checked=false;clearModels()})
 addEventListener('pageshow',e=>{if(e.persisted)restoreKey()})
 }
+function expandResults(open){
+$('resultBody').hidden=!open
+$('fold').setAttribute('aria-expanded',String(open))
+$('fold').querySelector('span').textContent=open?'收合 ↑':'展開 ↓'
+}
+$('fold').onclick=()=>expandResults($('resultBody').hidden)
+$('foldBottom').onclick=()=>{
+expandResults(false)
+$('fold').focus({preventScroll:true})
+$('gOutput').scrollIntoView({block:'start'})
+}
 function quick(report){
+expandResults(true)
 let box=$('quick'),tabs=nodes('div',''),content=nodes('div',''),msg=nodes('small','');msg.id='quickMessage';msg.setAttribute('role','status')
 tabs.className='wrap';box.replaceChildren(nodes('small',report.names.join(' ／ ')||'文字生成'),nodes('small',[report.genre,report.bpm?report.bpm+' BPM':'',report.key,report.meter].filter(Boolean).join(' · ')),tabs,msg,content)
 function display(i){
